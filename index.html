@@ -1,10 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <meta name="theme-color" content="#0b0e11" />
+    <script>
+      // Apply the saved theme before the page paints, so there is no flash of the wrong theme.
+      // Mirrors PreferencesContext ("ch.theme": "system" | "light" | "dark").
+      (function () {
+        var t = "system";
+        try { t = JSON.parse(localStorage.getItem("ch.theme")) || "system"; } catch (e) {}
+        var dark = t === "dark" || (t !== "light" && (!window.matchMedia || matchMedia("(prefers-color-scheme: dark)").matches));
+        document.documentElement.classList.toggle("dark", dark);
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#0b0e11" : "#f7f8fa");
+      })();
+    </script>
+    <meta
+      name="description"
+      content="CryptoHunter: live cryptocurrency prices, market caps, charts and a personal watchlist."
+    />
+    <meta property="og:title" content="CryptoHunter: Live Crypto Market Data" />
+    <meta
+      property="og:description"
+      content="Track prices, market caps and trends for thousands of cryptocurrencies."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>CryptoHunter: Live Crypto Market Data</title>
   </head>
   <body>
     <div id="root"></div>

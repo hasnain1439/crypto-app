@@ -1,3 +1,88 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* Light theme (default). Values are RGB channels: see tailwind.config.js. Keep in sync with src/lib/theme.js. */
+  :root {
+    color-scheme: light;
+    --c-canvas: 247 248 250;
+    --c-surface: 255 255 255;
+    --c-surface-2: 243 245 247;
+    --c-surface-3: 232 235 239;
+    --c-line: 226 229 234;
+    --c-ink: 24 26 32;
+    --c-ink-muted: 90 98 110;
+    --c-ink-faint: 132 140 152;
+    --c-brand: 30 106 230;
+    --c-brand-hover: 22 92 206;
+    --c-up: 3 166 109;
+    --c-down: 207 48 74;
+    --c-star: 214 158 0;
+    --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
+  }
+  /* Dark theme: the html element gets class="dark" (see index.html and PreferencesContext). */
+  :root.dark {
+    color-scheme: dark;
+    --c-canvas: 11 14 17;
+    --c-surface: 18 22 26;
+    --c-surface-2: 24 29 34;
+    --c-surface-3: 32 38 44;
+    --c-line: 38 44 51;
+    --c-ink: 234 236 239;
+    --c-ink-muted: 146 154 165;
+    --c-ink-faint: 94 102 115;
+    --c-brand: 47 124 246;
+    --c-brand-hover: 74 143 248;
+    --c-up: 14 203 129;
+    --c-down: 246 70 93;
+    --c-star: 240 185 11;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-brand/30;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand/60 ring-offset-0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply btn text-ink-muted hover:bg-surface-3 hover:text-ink;
+  }
+  .btn-primary {
+    @apply btn bg-brand font-semibold text-white hover:bg-brand-hover;
+  }
+  .chip {
+    @apply rounded-md px-2.5 py-1 text-xs font-medium transition-colors;
+  }
+  .skeleton {
+    @apply animate-pulse rounded bg-surface-3;
+  }
+}
+
+.ticker:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
