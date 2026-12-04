@@ -33,7 +33,7 @@ The browser never calls CoinGecko directly. Requests go to `/api/cg/*`, a small 
 - only forwards the endpoints the app uses, so it can't be abused as an open proxy,
 - keeps the API key on the server.
 
-The proxy runs automatically in `npm run dev` and `npm run preview`, and as a serverless function on Vercel (`api/cg/[...path].js`). A free **Demo** key raises the limit:
+The proxy runs automatically in `npm run dev` and `npm run preview`, and as a serverless function on Vercel (`api/cg.js`, routed by `vercel.json`). A free **Demo** key raises the limit:
 
 ```bash
 cp .env.example .env
@@ -44,7 +44,7 @@ cp .env.example .env
 
 ```
 server/coingecko-proxy.js     server-side caching proxy for CoinGecko
-api/cg/[...path].js           Vercel function that exposes the proxy
+api/cg.js                     Vercel function that exposes the proxy (vercel.json routes /api/cg/* to it)
 src/
   api/coingecko.js            API client (talks to /api/cg): de-duplication, retries, error mapping
   hooks/useApi.js             data-fetching hook (auto-refresh, race-safe)

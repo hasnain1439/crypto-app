@@ -6,7 +6,7 @@
  *  - when CoinGecko rate-limits us, the last good response is served instead of an error,
  *  - an API key, if any, stays on the server (COINGECKO_API_KEY).
  *
- * Used by the Vite dev/preview server (vite.config.js) and the Vercel function (api/cg/[...path].js).
+ * Used by the Vite dev/preview server (vite.config.js) and the Vercel function (api/cg.js).
  */
 
 const UPSTREAM = "https://api.coingecko.com/api/v3";
