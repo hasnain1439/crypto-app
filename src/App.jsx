@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { PreferencesProvider } from "./context/PreferencesContext";
 import Layout from "./components/Layout";
 import Markets from "./pages/Markets";
@@ -24,6 +25,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </BrowserRouter>
+      <Analytics />
     </PreferencesProvider>
   );
 }

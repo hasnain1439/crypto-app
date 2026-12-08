@@ -1,6 +1,6 @@
 {
   "rewrites": [
     { "source": "/api/cg/:path(.*)", "destination": "/api/cg?path=:path" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|_vercel/).*)", "destination": "/index.html" }
   ]
 }
